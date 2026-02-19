@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controllers.ChatSessionController"
+            style="-fx-background-color: #0d1117;"
+            prefWidth="520"
+            prefHeight="620">
+
+    <children>
+
+        <Circle radius="180" layoutX="520" layoutY="80" fill="#0d2137" opacity="0.5"/>
+        <Circle radius="120" layoutX="0" layoutY="560" fill="#0d1f2d" opacity="0.6"/>
+
+        <VBox layoutX="50" layoutY="80" prefWidth="420"
+              style="-fx-background-color: #161b22;
+                     -fx-background-radius: 20;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.7), 30, 0, 0, 10);">
+            <padding>
+                <Insets top="40" right="40" bottom="40" left="40"/>
+            </padding>
+            <children>
+
+                <!-- Header badge -->
+                <Label text="● LIVE"
+                       style="-fx-background-color: #238636;
+                              -fx-background-radius: 20;
+                              -fx-text-fill: white;
+                              -fx-font-size: 11px;
+                              -fx-font-weight: bold;
+                              -fx-font-family: 'Courier New';
+                              -fx-padding: 4 12 4 12;"/>
+
+                <Region prefHeight="14"/>
+
+                <Label text="⬡  Session Control"
+                       style="-fx-font-size: 24px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #e6edf3;"/>
+
+                <Label text="Create a new session or join an existing one"
+                       style="-fx-font-size: 12px;
+                              -fx-text-fill: #8b949e;
+                              -fx-padding: 4 0 0 0;"/>
+
+                <Region prefHeight="24"/>
+
+                <!-- Members field -->
+                <Label text="MEMBERS"
+                       style="-fx-font-size: 10px;
+                              -fx-text-fill: #238636;
+                              -fx-font-weight: bold;
+                              -fx-font-family: 'Courier New';"/>
+                <Region prefHeight="4"/>
+                <TextField fx:id="membersField"
+                           promptText="e.g. alice, bob, carol"
+                           prefHeight="42"
+                           style="-fx-background-color: #0d1117;
+                                  -fx-border-color: #30363d;
+                                  -fx-border-radius: 8;
+                                  -fx-background-radius: 8;
+                                  -fx-text-fill: #e6edf3;
+                                  -fx-prompt-text-fill: #484f58;
+                                  -fx-padding: 0 14 0 14;
+                                  -fx-font-size: 13px;"/>
+
+                <Region prefHeight="14"/>
+
+                <!-- Session ID field -->
+                <Label text="SESSION ID"
+                       style="-fx-font-size: 10px;
+                              -fx-text-fill: #1f6feb;
+                              -fx-font-weight: bold;
+                              -fx-font-family: 'Courier New';"/>
+                <Region prefHeight="4"/>
+                <TextField fx:id="idField"
+                           promptText="Enter session ID"
+                           prefHeight="42"
+                           style="-fx-background-color: #0d1117;
+                                  -fx-border-color: #30363d;
+                                  -fx-border-radius: 8;
+                                  -fx-background-radius: 8;
+                                  -fx-text-fill: #e6edf3;
+                                  -fx-prompt-text-fill: #484f58;
+                                  -fx-padding: 0 14 0 14;
+                                  -fx-font-size: 13px;"/>
+
+                <Region prefHeight="24"/>
+
+                <!-- Divider -->
+                <Separator style="-fx-background-color: #21262d;"/>
+
+                <Region prefHeight="20"/>
+
+                <!-- Create Session - Primary CTA -->
+                <Button text="＋  Create Session"
+                        onAction="#handleCreateSession"
+                        maxWidth="Infinity"
+                        prefHeight="44"
+                        style="-fx-background-color: #238636;
+                               -fx-background-radius: 8;
+                               -fx-text-fill: white;
+                               -fx-font-size: 14px;
+                               -fx-font-weight: bold;
+                               -fx-cursor: hand;
+                               -fx-effect: dropshadow(gaussian, rgba(35,134,54,0.45), 10, 0, 0, 3);"/>
+
+                <Region prefHeight="10"/>
+
+                <!-- Join Session - Secondary -->
+                <Button text="→  Join Session"
+                        onAction="#handleJoinSession"
+                        maxWidth="Infinity"
+                        prefHeight="44"
+                        style="-fx-background-color: transparent;
+                               -fx-background-radius: 8;
+                               -fx-border-color: #1f6feb;
+                               -fx-border-radius: 8;
+                               -fx-border-width: 1.5;
+                               -fx-text-fill: #1f6feb;
+                               -fx-font-size: 14px;
+                               -fx-font-weight: bold;
+                               -fx-cursor: hand;"/>
+
+            </children>
+        </VBox>
+
+    </children>
+</AnchorPane>

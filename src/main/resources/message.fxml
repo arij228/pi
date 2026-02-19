@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controllers.MessageController"
+            style="-fx-background-color: #0d1117;"
+            prefWidth="500"
+            prefHeight="700">
+
+    <children>
+
+        <Circle radius="200" layoutX="500" layoutY="100" fill="#0d2137" opacity="0.5"/>
+        <Circle radius="100" layoutX="0" layoutY="600" fill="#0d1f2d" opacity="0.7"/>
+
+        <VBox layoutX="40" layoutY="40" prefWidth="420"
+              style="-fx-background-color: #161b22;
+                     -fx-background-radius: 20;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.7), 30, 0, 0, 10);">
+            <padding>
+                <Insets top="40" right="40" bottom="40" left="40"/>
+            </padding>
+            <children>
+
+                <Label fx:id="sessionLabel"
+                       text="Session #"
+                       style="-fx-background-color: #238636;
+                              -fx-background-radius: 20;
+                              -fx-text-fill: white;
+                              -fx-font-size: 12px;
+                              -fx-font-weight: bold;
+                              -fx-font-family: 'Courier New';
+                              -fx-padding: 4 12 4 12;"/>
+
+                <Region prefHeight="16"/>
+
+                <Label text="✉ Messages"
+                       style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #e6edf3;"/>
+
+                <Region prefHeight="20"/>
+
+                <!-- MESSAGE LIST -->
+                <Label text="CHAT"
+                       style="-fx-font-size: 11px; -fx-text-fill: #238636; -fx-font-weight: bold;"/>
+                <ListView fx:id="messageList" prefHeight="180"
+                          style="-fx-background-color:#0d1117;
+                                 -fx-control-inner-background:#0d1117;
+                                 -fx-border-color:#21262d;
+                                 -fx-border-radius:12;
+                                 -fx-background-radius:12;"/>
+
+                <Region prefHeight="18"/>
+
+                <!-- Input fields with refined styling -->
+                <TextField fx:id="senderField" promptText="Sender"
+                           style="-fx-background-color: #0d1117;
+                                  -fx-border-color: #30363d;
+                                  -fx-border-radius: 8;
+                                  -fx-background-radius: 8;
+                                  -fx-text-fill: #e6edf3;
+                                  -fx-prompt-text-fill: #484f58;
+                                  -fx-padding: 10 14 10 14;
+                                  -fx-font-size: 13px;"/>
+                <Region prefHeight="8"/>
+                <TextField fx:id="receiverField" promptText="Receiver"
+                           style="-fx-background-color: #0d1117;
+                                  -fx-border-color: #30363d;
+                                  -fx-border-radius: 8;
+                                  -fx-background-radius: 8;
+                                  -fx-text-fill: #e6edf3;
+                                  -fx-prompt-text-fill: #484f58;
+                                  -fx-padding: 10 14 10 14;
+                                  -fx-font-size: 13px;"/>
+                <Region prefHeight="8"/>
+                <TextField fx:id="contentField" promptText="Message content"
+                           style="-fx-background-color: #0d1117;
+                                  -fx-border-color: #30363d;
+                                  -fx-border-radius: 8;
+                                  -fx-background-radius: 8;
+                                  -fx-text-fill: #e6edf3;
+                                  -fx-prompt-text-fill: #484f58;
+                                  -fx-padding: 10 14 10 14;
+                                  -fx-font-size: 13px;"/>
+                <Region prefHeight="8"/>
+                <TextField fx:id="typeField" promptText="Type"
+                           style="-fx-background-color: #0d1117;
+                                  -fx-border-color: #30363d;
+                                  -fx-border-radius: 8;
+                                  -fx-background-radius: 8;
+                                  -fx-text-fill: #e6edf3;
+                                  -fx-prompt-text-fill: #484f58;
+                                  -fx-padding: 10 14 10 14;
+                                  -fx-font-size: 13px;"/>
+                <Region prefHeight="8"/>
+
+                <!-- Send row -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <children>
+                        <TextField fx:id="idField" promptText="Message ID"
+                                   HBox.hgrow="ALWAYS"
+                                   style="-fx-background-color: #0d1117;
+                                          -fx-border-color: #30363d;
+                                          -fx-border-radius: 8;
+                                          -fx-background-radius: 8;
+                                          -fx-text-fill: #e6edf3;
+                                          -fx-prompt-text-fill: #484f58;
+                                          -fx-padding: 10 14 10 14;
+                                          -fx-font-size: 13px;"/>
+                        <Button text="⬆  Send"
+                                onAction="#handleAdd"
+                                prefHeight="38"
+                                style="-fx-background-color: #238636;
+                                       -fx-background-radius: 8;
+                                       -fx-text-fill: white;
+                                       -fx-font-size: 13px;
+                                       -fx-font-weight: bold;
+                                       -fx-padding: 0 20 0 20;
+                                       -fx-cursor: hand;
+                                       -fx-effect: dropshadow(gaussian, rgba(35,134,54,0.4), 8, 0, 0, 2);"/>
+                    </children>
+                </HBox>
+
+                <Region prefHeight="12"/>
+
+                <!-- Update / Delete row -->
+                <HBox spacing="10" fillHeight="true">
+                    <children>
+                        <Button text="✎  Update"
+                                onAction="#handleUpdate"
+                                prefHeight="38"
+                                maxWidth="Infinity"
+                                HBox.hgrow="ALWAYS"
+                                style="-fx-background-color: #1f6feb;
+                                       -fx-background-radius: 8;
+                                       -fx-text-fill: white;
+                                       -fx-font-size: 13px;
+                                       -fx-font-weight: bold;
+                                       -fx-cursor: hand;
+                                       -fx-effect: dropshadow(gaussian, rgba(31,111,235,0.4), 8, 0, 0, 2);"/>
+                        <Button text="✕  Delete"
+                                onAction="#handleDelete"
+                                prefHeight="38"
+                                maxWidth="Infinity"
+                                HBox.hgrow="ALWAYS"
+                                style="-fx-background-color: transparent;
+                                       -fx-background-radius: 8;
+                                       -fx-border-color: #da3633;
+                                       -fx-border-radius: 8;
+                                       -fx-border-width: 1.5;
+                                       -fx-text-fill: #da3633;
+                                       -fx-font-size: 13px;
+                                       -fx-font-weight: bold;
+                                       -fx-cursor: hand;"/>
+                    </children>
+                </HBox>
+
+            </children>
+        </VBox>
+
+    </children>
+</AnchorPane>
